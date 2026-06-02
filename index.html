@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nowhere Left to Go</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <!--Older plotly library was used to render choropleth in Mapbox - see map_chart.js-->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="white-section">
+
+    <!-- TRANSITION: building photo into the title -->
+    <div class="transition-building">
+      <img src="images/building.png" alt="">
+    </div>
+
+    <!-- HERO -->
+    <header>
+      <h1>Nowhere Left to Go</h1>
+      <p>When a city prices people out, most find somewhere cheaper. Some run out of options entirely. This is what that
+        looks like in Sydney.</p>
+    </header>
+
+    <div class="collage-row">
+      <img src="images/collage_1.png" alt="">
+    </div>
+
+    <!-- SECTION 1: THE CONSOLATION STORY -->
+    <section>
+      <p>Sydney has always had an answer to its housing problem. Not a solution, an answer. When a neighbourhood becomes
+        unaffordable, people move. Newtown becomes too expensive; you go to Marrickville. Marrickville tips; you go to
+        Bankstown. Bankstown gets there eventually; you go further west. The city absorbs its own pressure by
+        redistributing it outward, and somewhere in that logic is a kind of comfort: displacement hurts, but it moves.
+        People land somewhere.</p>
+      <p>For years, what passed as a housing policy was, in the words of UNSW City Futures researchers, simple neglect.
+        Social housing fell from over 6% of occupied dwellings in 1996 to barely above 4% by 2021 - not through
+        deliberate policy, but through the absence of it. The Urban Displacement Project found that Australian housing
+        policy has been tailored towards profit and wealth generation rather than ensuring affordability. The data tells
+        a different story to the one the city told itself.</p>
+    </section>
+
+    <!-- SECTION 2: THE QUESTION -->
+    <section class="question-section">
+      <p>Some Sydneysiders will never experience homelessness. The market will always have somewhere for them to go.
+        This data is about the people it doesn't.</p>
+      <p class="question-sub">But what if the data doesn't just show the scale of the crisis, but also the shape of the
+        solution?</p>
+    </section>
+
+    <!-- ACT 1: THE CRISIS BUILDS — 2006 to 2016 only -->
+
+    <!-- CHART 1a: SLOPE CHART (2006-2016) -->
+    <section>
+      <p>For a decade, Sydney's homelessness crisis grew steadily. Outward, and inward, and everywhere. Between 2006 and
+        2016, almost every region of Sydney saw sharp rises. This was not a story of displacement from inner to outer
+        suburbs. It was a city-wide pressure building simultaneously across every neighbourhood.</p>
+      <h2>A decade of rising pressure - across the whole city</h2>
+      <div class="chart-container">
+        <div id="chart-slope-v1"></div>
+      </div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2006, 2011, 2016 (Table 5.3/5.4). Note: 2006 figures
+        use Statistical Local Area boundaries mapped approximately to SA4 regions.</p>
+    </section>
+
+    <!-- CHART 2a: TABLE (2006-2016) -->
+    <section>
+      <p>The scale of the increase between 2011 and 2016 alone tells the story. Parramatta more than doubled. Inner
+        South West rose 65%. City and Inner South rose 38%. The crisis was accelerating heading into 2016.</p>
+      <h2>By 2016, homelessness had surged across every part of Sydney</h2>
+      <div class="table-container">
+        <div id="chart-table-v1"></div>
+      </div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2006, 2011, 2016 (Table 5.3/5.4).</p>
+    </section>
+
+    <!-- ACT 2: THE REVEAL — 2021 data appears for the first time -->
+
+    <!-- CHART 3: CHOROPLETH MAP -->
+    <section>
+      <h2>Then, in five years, it fell. Because someone decided it should.</h2>
+      <div id="chart-map"></div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2011, 2016, 2021. Grey regions indicate insufficient
+        data. 2021 figures reflect impact of COVID-19 Together Home program - see ABS methodology notes.</p>
+      <p>Drag the slider from 2011-2016 to 2016-2021. The map turns blue. After a decade of rising pressure across every
+        region, homelessness fell almost everywhere simultaneously. The 2021 Census coincided with the NSW Together Home
+        program and COVID-era emergency housing responses - the most significant government intervention in rough
+        sleeping Sydney had seen. The ABS flags this in its methodology. The numbers fell because people were housed.
+        That is the point.</p>
+    </section>
+    <!-- ACT 3: THE FULL PICTURE AND THE COMPLICATION -->
+
+    <!-- CHART 1b: FULL SLOPE CHART (2006-2021) -->
+    <section>
+      <h2>The full story - the pressure and the intervention that worked</h2>
+      <p>Here is the complete picture. The same regions, the same decade of pressure - and then the fall. Every line
+        that had been climbing for ten years turned downward in the same five-year period.</p>
+      <div class="chart-container">
+        <div id="chart-slope"></div>
+      </div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2006, 2011, 2016, 2021 (Table 5.3/5.4). Note: 2006
+        figures use Statistical Local Area boundaries mapped approximately to SA4 regions. Note: 2021 figures may be
+        affected by COVID-19 Together Home program.</p>
+    </section>
+
+    <!-- CHART 2b: FULL TABLE (2006-2021) -->
+    <section>
+      <p>The numbers confirm what the map showed. After years of acceleration, the regions that had been rising steeply
+        came back down in 2016-2021. The scale of the fall matches the scale of the intervention.</p>
+      <h2>When the government acted, the numbers moved</h2>
+      <div class="table-container">
+        <div id="chart-table"></div>
+      </div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2011, 2016, 2021 (Table 5.3/5.4).</p>
+    </section>
+
+    <!-- CHART 4: SCATTER — the complication -->
+    <section>
+      <h2>However, the pressure never actually eased. Rents kept rising.</h2>
+      <p>The intervention addressed the symptom, not the cause. Between 2016 and 2021, government programs temporarily
+        reduced rough sleeping across Sydney, but rents continued rising in every part of the city. Every dot sits in
+        the right half of this chart. The underlying pressure that produced the 2016 peak was still building.</p>
+      <div id="chart-scatter"></div>
+      <p class="source">Source: ABS Estimating Homelessness Census 2016, 2021; ABS Census G02 NSW SA2 2016, 2021. Rent
+        figures are median-of-medians across SA2s within each SA4 region.</p>
+    </section>
+
+    <!-- TORN EDGE -->
+    <div class="torn-top">
+      <img src="images/torn_paper_edge.png" alt="">
+    </div>
+
+  </div><!-- end white-section -->
+
+  <!-- DARK SECTION: conclusion and call to action -->
+  <div class="dark-section">
+
+    <div class="dark-content">
+
+      <section class="dark-text">
+        <p>The Together Home program and COVID-era emergency responses produced the most significant single-period
+          reduction in homelessness Sydney has recorded. City-wide, in five years.</p>
+      </section>
+
+      <section class="dark-text">
+        <p>The question the data leaves us with is not whether housing interventions work. It is why we keep treating
+          them as temporary.</p>
+        <p>The funding for new Together Home packages is now exhausted. There is no government commitment to a
+          replacement program beyond 2024-25. The next Census will show whether the numbers stayed down without the
+          intervention that moved them. That is a political choice, not an inevitability.</p>
+        <p>Find your local MP at aph.gov.au and ask them what their plan is for housing people the market has left
+          behind. The data shows it can be done. The only question is whether anyone will decide to do it.</p>
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- SOURCES -->
+  <footer>
+    <div class="footer-inner">
+      <p>Sources</p>
+      <ul>
+        <li>ABS Estimating Homelessness: Census 2006, 2011, 2016, 2021</li>
+        <li>ABS Census General Community Profile G02, NSW SA2, 2016 &amp; 2021</li>
+        <li>ABS Estimating Homelessness Census Methodology, 2021 - COVID-19 and the Census</li>
+        <li>Thackway et al. (2023), UNSW City Futures Research Centre</li>
+        <li>Urban Displacement Project Sydney (2020) - Australian housing policy tailored towards profit over
+          affordability</li>
+        <li>Pawson et al. (2022), Spatial Dynamics of Homelessness in Australia - social housing decline as "simple
+          neglect"</li>
+        <li>Homelessness NSW (2024) - Together Home funding exhausted, no commitment to replacement beyond 2024-25</li>
+        <li>AHURI (2023-2024) - Together Home Program Evaluation</li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- CHART SCRIPTS -->
+  <!-- Act 1 truncated charts load first -->
+  <script src="slope_chart_v1.js"></script>
+  <script src="table_chart_v1.js"></script>
+  <!-- Map is the reveal -->
+  <script src="map_chart.js"></script>
+  <!-- Act 3 full charts and scatter -->
+  <script src="slope_chart_v2.js"></script>
+  <script src="table_chart.js"></script>
+  <script src="scatter_chart.js"></script>
+
+</body>
+
+</html>
